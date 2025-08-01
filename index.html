@@ -1,0 +1,655 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator And Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+          body {
+      margin: 0;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    header {
+      background-color: white;
+      width: 100%;
+       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.13); 
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 190px; 
+      box-sizing: border-box;
+    }
+
+    .left-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .left-header img {
+      height: 50px;
+    }
+
+    .left-header span {
+      font-weight: bold;
+      font-size: 20px;
+      
+    }
+
+    .nav-1 {
+      display: flex;
+      gap: 20px; 
+    }
+
+    .nav-1 a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .btn-end {
+      background-color: blue;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .btn-end:hover {
+      background-color: blue;
+    }
+
+    .hero {
+    background-color: rgba(255, 255, 255, 0.212);
+  text-align: left;            
+  padding: 60px 150px;            
+ 
+}
+
+.hero-subtitl {
+   background-color: white;
+   border-radius: 20px;
+   text-align: center;
+   width: 300px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.13); 
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 0;
+  color: black;
+}
+
+.hero h2 {
+  font-size: 38px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: blue;
+}
+
+.hero p {
+  font-size: 22px;
+  max-width: 550px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 60px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons a {
+    display: flex;
+  background-color: blue;
+  color: white;
+  padding: 16px 50px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+  .hero-buttons a:hover {
+    transform: translate(5px);
+} 
+
+.hero-buttons a.outline {
+  background-color: white;
+  color: black;
+  border: 2px solid white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 5px ;
+ transition: 0.3s ;
+}
+
+/* .hero-buttons a.outline:hover {
+  background-color: white;
+}  */
+
+ .hero-info {
+      display: flex; 
+       gap: 60px; 
+     margin-top: 66px;
+      color: black;
+        max-width: 600px;  
+      flex-wrap: wrap;
+    }
+
+    .hero-info div {
+      display: flex;
+      flex-direction: column; 
+       align-items: center;
+       font-size: 18px;
+       color: gray;
+       min-width: 100px;  
+    }
+
+     .hero-info div span.value {
+      font-size: 38px;
+      color: blue;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }  
+
+    .hero {
+     display: flex;
+     gap: 90px;
+     padding: 60px 180px;
+    }
+  .hero-text {
+  flex: 1;           
+  max-width: 600px;   
+   } 
+
+.hero-image {
+  flex: 1; 
+   max-width: 300px; 
+ }
+
+  .hero-image img {
+   width: 100%; 
+  height: auto;
+  border-radius: 10px;
+}
+
+  .features {
+  padding: 60px 30px;
+  background-color: white;
+  text-align: center;
+}
+
+  .features h2 {
+  font-size: 46px;
+  margin-bottom: 20px;
+  text-align: center; 
+  font-weight: bold;
+}
+
+  .features h2 .titl-dark {
+  color: black;
+}
+
+  .features h2 .titl-light {
+  color: blue;
+}
+
+  .feature-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+  .feature-card {
+  background-color: rgba(255, 255, 255, 0.342);
+  border-radius: 10px;
+  padding: 30px;
+   width: 300px;
+  text-align: left;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+} 
+
+.feature-card h3 {
+  font-size: 24px;
+  color: black;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 18px;
+  color: gray;
+  line-height: 1.5;
+}
+
+  .feature-card:hover,
+.feature-card:active {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}   
+
+.features-section {
+    padding: 60px 30px;
+   background-color: rgba(255, 255, 255, 0.836);
+    text-align: center;
+  }
+
+  .features-subtitl {
+    font-size: 18px;
+    color: black;
+    text-align: center;
+  margin: 0 auto;
+    background-color: white;
+    border-radius: 20px; 
+    width: 300px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.13);
+    padding: 4px; 
+  }
+
+  .features-heading {
+    font-size: 46px;
+    font-style: bold;
+    text-align: center;
+    color: blue;
+    margin-bottom: 20px;
+  }
+
+  .features-description {
+    font-size: 20px;
+    color: gray;
+    text-align: center;
+     max-width: 650px; 
+    margin: 0 auto 50px auto;
+    line-height: 1.6;
+  }
+
+   .feature-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .interface {
+  padding: 80px 30px;
+  background-color: white;
+  text-align: center;
+}
+
+.interface h2 {
+  font-size: 46px;
+  font-weight: bold;
+  color: blue; 
+  margin-bottom: 20px;
+}
+
+.interface p {
+  font-size: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+  color: gray;
+  line-height: 1.5;
+}
+
+
+  .download-section {
+  background-color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.download-container {
+  max-width: 800px;
+  margin: 0 auto;
+  border: 2px solid white;
+  border-radius: 10px;
+  padding: 40px 20px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.075);
+}
+   
+ .download-section h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+} 
+
+.black-text {
+  color: black;
+}
+
+.blue-text {
+  color: blue;
+}
+  
+.download-section p {
+  font-size: 20px;
+  color:gray;
+  margin-bottom: 30px;
+}
+
+.download-button {
+  background-color: black;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+  margin-bottom: 30px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.download-button i {
+  margin-right: 10px;
+} 
+
+.download-button:hover {
+  transform: translateY(-2px);
+}
+
+.download-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.download-features div {
+  background-color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  color: black;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.055);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.download-features div:hover {
+  transform: translateY(-5px);
+}
+
+.footer {
+  background-color: white;
+  padding: 40px 20px;
+  text-align: center;
+  font-family: 'Times New Roman', Times, serif;
+  margin-top: 60px;
+  border-top: 1px solid #ccc;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.footer h3 {
+  font-size: 46px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: blue;
+}
+
+.footer-tagline {
+  font-size: 20px;
+  color: gray;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.footer-note {
+  font-size: 16px;
+  color: gray;
+}
+
+    </style>
+ </head>
+ <body>
+
+    <header>
+        <div class="header-container">
+         <div class="left-header">
+     <img src="favicon.DY3YJnN-.png" alt="GPA APP logo">
+ <span>GPA CALCULATOR AND PLANNER</span>
+            </div>
+
+            <nav class="nav-1">
+                <a href="#">Features</a>
+                <a href="#">Screenshots</a>
+                <a href="#">Reviews</a>
+                <a href="#">Download</a>
+            </nav>
+
+            <a href="#" class="btn-end">Get Started</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <p class="hero-subtitl">4.9★ Rated on Play Store</p>
+    <h1>GPA Calculator</h1>
+    <h2>And Planner!</h2>
+    <p>
+      A flexible and powerful Android app that helps university students calculate GPA, 
+      track CGPA, plan semesters, and customize everything to fit their academic needs.
+    </p>
+     
+    <div class="hero-buttons">
+ <a href="#">Download Now</a> 
+   <a href="#" class="outline">View Source Code</a>
+  </div>
+
+    <div class="hero-info">
+      <div>
+     <i class="fa-solid fa-user-group" style="color:rgba(0, 0, 255, 0.699);"></i>
+        <span class="value">50K+</span>
+        <span>Downloads</span>
+      </div>
+      <div>
+        <i class="fa-solid fa-star"  style="color:rgba(0, 0, 255, 0.699);"></i>
+        <span class="value">4.9</span>
+        <span>Play Store Rating</span>
+      </div>
+      <div>
+        <i class="fa-solid fa-globe"  style="color:rgba(0, 0, 255, 0.699);"></i>
+        <span class="value">10+</span>
+        <span>Languages</span>
+      </div>
+  </div>
+  </div>
+
+ <div class="hero-image">
+     <img src="hero-mockup.DGQBbuMd.webp" alt="obile-App">
+ </div>
+  
+  </section>
+
+  <section class="features">
+  <h2>
+    <span class="titl-dark">Why Choose</span>
+  <span class="titl-light"> Our App?</span>
+  </h2>
+
+  <div class="feature-container">
+    <div class="feature-card">
+        <i class="fa-solid fa-bolt" style="color: blue;"></i>
+      <h3>All-in-One GPA Suite</h3>
+      <p>Calculate semester GPA, cumulative GPA, convert percentages, 
+        and generate professional reports-all in one app.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Customizable & Flexible</h3>
+      <p>Adapt grading scales, course templates, and planner tools to 
+        fit any university or personal academic need.</p>
+    </div>
+
+    <div class="feature-card">
+       <i class="fa-solid fa-shield" style="color: blue;"></i>
+      <h3>Private & Ad-Free</h3>
+      <p>Enjoy a secure, offline experience with no ads-your data stays private 
+        and your focus remains on your goals.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="features-section">
+  <p class="features-subtitl">Comprehensive Features</p>
+  <h2 class="features-heading">Advanced GPA Tools</h2>
+  <p class="features-description">
+    Discover the most advanced GPA & CGPA calculation, planning, and reporting features—fully
+     customizable and designed for every university system.
+  </p>
+  <div class="feature-container">
+
+    <div class="feature-card">
+     <i class="fa-solid fa-calculator" style="color: blue;"></i>
+      <h3>Semester GPA Calculator</h3>
+      <p>
+        Input course marks (manual or via templates) to compute GPA, percentage, average marks, 
+        total credits, and obtain a polished PDF report.
+      </p>
+    </div>
+
+     <div class="feature-card">
+        <i class="fa-solid fa-chart-line" style="color: blue;"></i>
+      <h3>Cumulative GPA Calculator</h3>
+      <p>
+      Track academic progress across semesters, with options to include/exclude credit hours.
+       Supports 4.0, 5.0, and 10.0 scales, plus detailed CGPA breakdown and PDF export.
+      </p>
+    </div>
+
+    <div class="feature-card">
+        <i class="fa-solid fa-bullseye" style="color: blue;"></i>
+        <h3>Strategic GPA Planner</h3>
+        <p>
+           Set a target CGPA and calculate the required semester GPAs for the remaining terms.
+            Includes achievability analysis to assess your goals.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Customizable Grading System</h3>
+    <p>
+        Customize grading scales with grade letters, percentage ranges, and GPA values. 
+        Start with built-in templates or create your own for university-specific grading.
+    </p>
+    </div>
+
+    <div class="feature-card">
+         <i class="fa-solid fa-arrows-rotate" style="color: blue;"></i> 
+        <h3>Percentage GPA Converter</h3>
+        <p>
+        Quickly convert between percentage and GPA across multiple scales (4.0, 5.0, 10.0)
+         with a clean, streamlined tool.  
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <i class="fa-solid fa-layer-group" style="color: blue;"></i>
+        <h3>Pre-Built Course Templates</h3>
+        <p> 
+        Use course templates for departments or semesters; fully editable—tweak subjects,
+         credits, names as needed.
+        </p>
+    </div>
+
+    <div class="feature-card">
+      <i class="fa-solid fa-file" style="color: blue;"></i>
+        <h3>Exportable Proffesional Reports</h3>
+        <p>
+         Generate PDF reports for GPA, CGPA, and planner outcomes—neat, formatted, and ideal
+          for sharing or printing.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <i class="fa-solid fa-clock-rotate-left" style="color: blue;"></i>
+        <h3>History Statistics Tracking</h3>
+        <p>
+            View past GPA calculations and trends with built-in history logs, so you can 
+            monitor long-term performance.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <i class="fa-solid fa-wifi" style="color: blue;"></i>
+        <h3>Offline And Ad-free</h3>
+        <p>
+           Fully functional offline—no internet required. No ads, ensuring a smooth and 
+           focused user experience.
+        </p>
+    </div>
+</section>
+
+
+
+<section class="interface">
+  <h2>Beautiful Interface</h2>
+<p>
+   Experience a clean, intuitive design that makes GPA tracking and planning effortless and enjoyable.
+</p>
+
+</section>
+
+
+
+<section class="download-section">
+  <div class="download-container">
+    <h2>
+      <span class="black-text">Ready to Transform Your</span> 
+      <span class="blue-text">Academic Journey?</span>
+    </h2>
+
+    <p>Join thousands of students already using our app to reach their academic goals.</p>
+
+    <a href="#" class="download-button">GET IT ON Google Play</a>
+
+    <div class="download-features">
+     <div><i class="fa-solid fa-circle-check" style="color: blue;"></i>100% Free to use</div>
+     <div><i class="fa-solid fa-circle-check" style="color: blue;"></i>No ads or subscriptions</div>
+     <div><i class="fa-solid fa-circle-check" style="color: blue;" ></i>Offline functionality</div>
+     <div><i class="fa-solid fa-circle-check" style="color: blue;"  ></i>10+ Languages supported</div>
+     <div><i class="fa-solid fa-circle-check" style="color: blue;" ></i>Professional PDF reports</div>
+     <div><i class="fa-solid fa-circle-check" style="color: blue;" ></i>Regular updates</div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+    <div class="footer-content">
+    <h3>GPA Calculator Logo</h3>
+    <p class="footer-tagline">
+      Empowering students worldwide to achieve academic excellence through smart planning,
+      accurate calculations, and beautiful design.
+    </p>
+
+    <p class="footer-note">
+        © 2025 HindukushSoft Technologies. Made with ❤️ for 🌍 by Abu Zar Mishwani
+    </p>
+
+    </div>
+</footer>
+  
+ </body>
+ </html>
